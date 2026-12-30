@@ -255,6 +255,12 @@ public class DisplayScreen extends WaterContainerScreen<DisplayMenu> implements 
         this.registerVar("max_height", WaterFramesConfig.maxHeight());
         this.registerVar("max_render_distance", WaterFramesConfig.maxRenDis());
         this.registerVar("max_projection_distance", WaterFramesConfig.maxProjDis());
+        this.registerVar("personal_volume", WaterFramesConfig::personalVolume);
+        this.registerVar("personal_volume_enabled", WaterFramesConfig::soundIntegration);
+        this.registerUIEvent("personalVolume", args -> {
+            final Slider slider = this.slider("media/personal_volume");
+            if (slider != null) WaterFramesConfig.personalVolume(slider.intValue());
+        });
         this.registerVar("max_volume", WaterFramesConfig.maxVol());
         this.registerVar("max_volume_distance", WaterFramesConfig.maxVolDis());
         // THE EMBLEM IS AN outsideAnchor ItemIcon OF display.ui, JAVA ONLY SUPPLIES THE STACK

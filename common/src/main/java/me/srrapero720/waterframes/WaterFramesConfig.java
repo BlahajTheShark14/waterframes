@@ -226,6 +226,10 @@ public final class WaterFramesConfig {
         })
         public static boolean spatialAudio = true;
 
+        @Spec.Field
+        @Comment("Personal display gain in percent (0 to 300), with sound engine integration enabled")
+        public static int personalVolume = 100;
+
         private Client() {}
 
         @Spec(value = "overrideConfig", disableStatic = true)
@@ -306,6 +310,17 @@ public final class WaterFramesConfig {
     public static int maxVolDis(int value) { return Math.clamp(value, 0, maxVolDis()); }
     public static boolean useMasterVolume() { return Server.multimedia.masterVolume; }
     public static boolean soundIntegration() { return Client.soundEngineIntegration; }
+    /** Local gain multiplier, independent of the display's shared volume. */
+    public static int personalVolume() {
+        return Math.clamp(Client.personalVolume, 0, 300);
+    }
+
+    /** Stores the local gain without sending a server configuration packet. */
+    public static void personalVolume(final int value) {
+        Client.personalVolume = Math.clamp(value, 0, 300);
+        if (clientSpec != null) clientSpec.setDirty(true);
+    }
+
     public static boolean spatialAudio() { return Client.spatialAudio; }
     public static void spatialAudio(boolean value) {
         Client.spatialAudio = value;

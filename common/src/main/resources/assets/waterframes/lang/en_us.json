@@ -1,4 +1,5 @@
 {
+  "waterframes.gui.media.personal_volume": "Personal volume (only you, sound engine integration required)",
     "itemGroup.waterframes": "WaterFrames",
     "block.waterframes.frame": "Frame",
     "block.waterframes.projector": "Projector",

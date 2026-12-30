@@ -4,6 +4,7 @@ import com.mojang.blaze3d.audio.Channel;
 import com.mojang.blaze3d.audio.SoundBuffer;
 import net.minecraft.client.sounds.AudioStream;
 import org.lwjgl.openal.AL10;
+import me.srrapero720.waterframes.WaterFramesConfig;
 import org.lwjgl.openal.AL11;
 
 /**
@@ -46,6 +47,13 @@ public class SourceWrapper extends Channel {
     public void headLocked() {
         this.setRelative(true);
         this.disableAttenuation();
+    }
+
+    @Override
+    public void setVolume(final float volume) {
+        final float multiplier = WaterFramesConfig.personalVolume() / 100f;
+        AL10.alSourcef(this.source, AL10.AL_MAX_GAIN, 3.0f);
+        super.setVolume(volume * multiplier);
     }
 
     // A STOP FROM MINECRAFT (/stopsound, CATEGORY SLIDER AT ZERO) MEANS "DROP THE SOUND",

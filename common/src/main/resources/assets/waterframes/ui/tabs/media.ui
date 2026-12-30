@@ -26,6 +26,8 @@ final var speed
 final var speed_min
 final var speed_max
 final var spatial_audio
+final var personal_volume
+final var personal_volume_enabled
 
 root[tabIcon=icon_multimedia, tabTooltip="translatable:waterframes.gui.tab.media",
      orientation=VERTICAL, align=STRETCH, width=FILL, height=FILL, spacing=4]
@@ -58,7 +60,7 @@ Parent[orientation=HORIZONTAL, spacing=6, width=FILL, height=FILL] {
         Dropdown[id="media/audio_track", width=FILL, options=audio_tracks, selected=audio_track, enabled=audio_tracks_ready,
                  placeholder="translatable:waterframes.gui.media.audio_track", tooltip="translatable:waterframes.gui.media.audio_track", onSelect=selectAudioTrack()]
         Button[component="translatable:waterframes.gui.media.subtitles", enabled=false, width=FILL]
-        Slider[id="media/buffer_time", width=FILL, height=14, enabled=false, formatKey="waterframes.gui.media.buffer_time"]
+        Slider[id="media/personal_volume", width=FILL, height=14, min=0, max=300, stepped=true, format=RAW_PERCENT, value=personal_volume, enabled=personal_volume_enabled, tooltip="translatable:waterframes.gui.media.personal_volume", onValueCommit=personalVolume()]
     }
     Parent[orientation=VERTICAL, spacing=2, width=FILL] {
         // PLAYBACK RATE OF THE SESSION, SHARED BY EVERY VIEWER; QUARTER STEPS READ AS x1.0, x1.25...
